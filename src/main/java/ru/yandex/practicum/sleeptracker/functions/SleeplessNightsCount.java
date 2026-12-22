@@ -15,18 +15,14 @@ public class SleeplessNightsCount implements SleepAnalysisFunction<Long> {
 
     @Override
     public SleepAnalysisResult<Long> analyze(List<SleepingSession> sleepingSessions) {
-        LocalDateTime firstSessionStart = sleepingSessions.stream()
-                .map(SleepingSession::getStart)
-                .min(LocalDateTime::compareTo)
-                .orElseThrow(() -> new AnalysisException("Ошибка при попытке вычисления даты начала отсчёта"));
+        if (sleepingSessions.isEmpty()) {
+            throw new AnalysisException("Невозможно определить период наблюдения без сессий сна.");
+        }
 
-        LocalDate endSessions = sleepingSessions.stream()
-                .map(SleepingSession::getEnd)
-                .max(LocalDateTime::compareTo)
-                .orElseThrow(() -> new AnalysisException("Ошибка при попытке вычисления даты окончания отсчёта"))
-                .toLocalDate();
+        LocalDateTime firstSessionStart = sleepingSessions.getFirst().getStart();
+        LocalDate lastSessionEndDate = sleepingSessions.getLast().getEnd().toLocalDate();
 
-        long nightCount = ChronoUnit.DAYS.between(firstSessionStart.toLocalDate(), endSessions);
+        long nightCount = ChronoUnit.DAYS.between(firstSessionStart.toLocalDate(), lastSessionEndDate);
         if (firstSessionStart.toLocalTime().isBefore(LocalTime.NOON)) {
             nightCount++;
         }

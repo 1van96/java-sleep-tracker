@@ -11,7 +11,8 @@ public class BadSleepSessionsCount implements SleepAnalysisFunction<Long> {
     @Override
     public SleepAnalysisResult<Long> analyze(List<SleepingSession> sleepingSessions) {
         return new SleepAnalysisResult<>("Количество сессий с плохим качеством сна",
-                sleepingSessions.stream().filter(ss -> SleepQuality.BAD.equals(ss.getSleepQuality())).count());
+                sleepingSessions.stream()
+                        .filter(ss -> SleepQuality.BAD.equals(ss.getSleepQuality()))
+                        .count());
     }
-
 }

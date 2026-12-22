@@ -16,5 +16,4 @@ public class AverageSleepDuration implements SleepAnalysisFunction<Double> {
                         .map(SleepingSession::getDuration)
                         .collect(Collectors.averagingLong(Duration::toMinutes)));
     }
-
 }

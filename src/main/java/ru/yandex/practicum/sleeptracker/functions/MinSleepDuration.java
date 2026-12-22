@@ -18,7 +18,5 @@ public class MinSleepDuration implements SleepAnalysisFunction<Long> {
                         .map(Duration::toMinutes)
                         .orElseThrow(() -> new AnalysisException(
                                 "Ошибка при попытке вычисления минимальной продолжительности сессии")));
-
     }
-
 }

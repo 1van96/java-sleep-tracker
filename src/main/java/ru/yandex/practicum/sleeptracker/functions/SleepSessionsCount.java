@@ -11,5 +11,4 @@ public class SleepSessionsCount implements SleepAnalysisFunction<Integer> {
     public SleepAnalysisResult<Integer> analyze(List<SleepingSession> sleepingSessions) {
         return new SleepAnalysisResult<>("Количество сессий сна", sleepingSessions.size());
     }
-
 }
