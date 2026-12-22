@@ -11,7 +11,7 @@ import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-public class SleeplessNightCount implements SleepAnalysisFunction<Long> {
+public class SleeplessNightsCount implements SleepAnalysisFunction<Long> {
 
     @Override
     public SleepAnalysisResult<Long> analyze(List<SleepingSession> sleepingSessions) {

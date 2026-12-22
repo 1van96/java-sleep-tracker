@@ -7,7 +7,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AverageSleepSession implements SleepAnalysisFunction<Double> {
+public class AverageSleepDuration implements SleepAnalysisFunction<Double> {
 
     @Override
     public SleepAnalysisResult<Double> analyze(List<SleepingSession> sleepingSessions) {

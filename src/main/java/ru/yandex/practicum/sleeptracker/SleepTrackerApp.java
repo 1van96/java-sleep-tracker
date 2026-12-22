@@ -10,14 +10,14 @@ import java.util.List;
 
 public class SleepTrackerApp {
 
-    static List<SleepAnalysisFunction<?>> functions = List.of(
+    private static final List<SleepAnalysisFunction<?>> FUNCTIONS = List.of(
             new SleepSessionsCount(),
-            new MinSleepSession(),
-            new MaxSleepSession(),
-            new AverageSleepSession(),
+            new MinSleepDuration(),
+            new MaxSleepDuration(),
+            new AverageSleepDuration(),
             new BadSleepSessionsCount(),
-            new SleeplessNightCount(),
-            new DeterminingSleeperType());
+            new SleeplessNightsCount(),
+            new SleeperTypeAnalyzer());
 
     public static void main(String[] args) {
         if (args.length != 1 || args[0].isBlank()) {
@@ -43,7 +43,7 @@ public class SleepTrackerApp {
             return;
         }
 
-        functions.stream()
+        FUNCTIONS.stream()
                 .map(f -> f.analyze(sleepingSessionList))
                 .forEach(result -> System.out.println(result.getMessage() + ": " + result.getResult()));
     }
