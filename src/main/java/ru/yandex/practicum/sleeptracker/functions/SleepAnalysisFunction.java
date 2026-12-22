@@ -6,6 +6,6 @@ import ru.yandex.practicum.sleeptracker.model.SleepingSession;
 import java.util.List;
 
 @FunctionalInterface
-public interface SleepAnalysisFunction {
-    SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions);
+public interface SleepAnalysisFunction<T> {
+    SleepAnalysisResult<T> analyze(List<SleepingSession> sleepingSessions);
 }

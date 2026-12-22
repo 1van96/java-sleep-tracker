@@ -7,13 +7,13 @@ import ru.yandex.practicum.sleeptracker.model.SleepingSession;
 import java.time.Duration;
 import java.util.List;
 
-public class MaxSleepSession implements SleepAnalysisFunction {
+public class MaxSleepSession implements SleepAnalysisFunction<Long> {
 
     @Override
-    public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
-        return new SleepAnalysisResult("Максимальная продолжительность сессии (в минутах)",
+    public SleepAnalysisResult<Long> analyze(List<SleepingSession> sleepingSessions) {
+        return new SleepAnalysisResult<>("Максимальная продолжительность сессии (в минутах)",
                 sleepingSessions.stream()
-                        .map(ss -> Duration.between(ss.getStart(), ss.getEnd()))
+                        .map(SleepingSession::getDuration)
                         .max(Duration::compareTo)
                         .map(Duration::toMinutes)
                         .orElseThrow(() -> new AnalysisException(

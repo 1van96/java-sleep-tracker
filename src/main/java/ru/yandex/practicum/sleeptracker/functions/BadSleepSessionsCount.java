@@ -6,11 +6,11 @@ import ru.yandex.practicum.sleeptracker.model.SleepingSession;
 
 import java.util.List;
 
-public class BadSleepSessionsCount implements SleepAnalysisFunction {
+public class BadSleepSessionsCount implements SleepAnalysisFunction<Long> {
 
     @Override
-    public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
-        return new SleepAnalysisResult("Количество сессий с плохим качеством сна",
+    public SleepAnalysisResult<Long> analyze(List<SleepingSession> sleepingSessions) {
+        return new SleepAnalysisResult<>("Количество сессий с плохим качеством сна",
                 sleepingSessions.stream().filter(ss -> SleepQuality.BAD.equals(ss.getSleepQuality())).count());
     }
 

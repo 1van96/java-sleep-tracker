@@ -11,10 +11,10 @@ import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-public class SleeplessNightCount implements SleepAnalysisFunction {
+public class SleeplessNightCount implements SleepAnalysisFunction<Long> {
 
     @Override
-    public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
+    public SleepAnalysisResult<Long> analyze(List<SleepingSession> sleepingSessions) {
         LocalDateTime firstSessionStart = sleepingSessions.stream()
                 .map(SleepingSession::getStart)
                 .min(LocalDateTime::compareTo)
@@ -35,7 +35,7 @@ public class SleeplessNightCount implements SleepAnalysisFunction {
                 .flatMap(SleepUtils::getNightDates)
                 .distinct()
                 .count();
-        return new SleepAnalysisResult("Количество бессонных ночей",
+        return new SleepAnalysisResult<>("Количество бессонных ночей",
                 nightCount - nightsWithSleep);
     }
 }

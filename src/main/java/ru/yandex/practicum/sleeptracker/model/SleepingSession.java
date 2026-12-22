@@ -1,5 +1,6 @@
 package ru.yandex.practicum.sleeptracker.model;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -15,6 +16,10 @@ public class SleepingSession {
         this.start = LocalDateTime.parse(parts[0], DATETIME_FORMATTER);
         this.end = LocalDateTime.parse(parts[1], DATETIME_FORMATTER);
         this.sleepQuality = SleepQuality.valueOf(parts[2]);
+    }
+
+    public Duration getDuration() {
+        return Duration.between(start, end);
     }
 
     public LocalDateTime getStart() {

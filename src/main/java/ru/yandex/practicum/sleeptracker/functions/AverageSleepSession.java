@@ -7,13 +7,13 @@ import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AverageSleepSession implements SleepAnalysisFunction {
+public class AverageSleepSession implements SleepAnalysisFunction<Double> {
 
     @Override
-    public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
-        return new SleepAnalysisResult("Средняя продолжительность сессии (в минутах)",
+    public SleepAnalysisResult<Double> analyze(List<SleepingSession> sleepingSessions) {
+        return new SleepAnalysisResult<>("Средняя продолжительность сессии (в минутах)",
                 sleepingSessions.stream()
-                        .map(ss -> Duration.between(ss.getStart(), ss.getEnd()))
+                        .map(SleepingSession::getDuration)
                         .collect(Collectors.averagingLong(Duration::toMinutes)));
     }
 

@@ -10,10 +10,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DeterminingSleeperType implements SleepAnalysisFunction {
+public class DeterminingSleeperType implements SleepAnalysisFunction<String> {
 
     @Override
-    public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
+    public SleepAnalysisResult<String> analyze(List<SleepingSession> sleepingSessions) {
         List<SleepingSession> nightWithSleep = SleepUtils.getNightsWithSleep(sleepingSessions);
         Map<SleeperType, Integer> sleeperTypeCount = new HashMap<>();
         nightWithSleep.forEach(n -> {
@@ -36,7 +36,7 @@ public class DeterminingSleeperType implements SleepAnalysisFunction {
                 .map(Map.Entry::getKey)
                 .toList();
         SleeperType type = leaders.size() == 1 ? leaders.getFirst() : SleeperType.PIGEON;
-        return new SleepAnalysisResult("Хронотип пользователя", type.getName());
+        return new SleepAnalysisResult<>("Хронотип пользователя", type.getName());
     }
 
     private void increaseCount(Map<SleeperType, Integer> sleeperTypeCount, SleeperType sleeperType){

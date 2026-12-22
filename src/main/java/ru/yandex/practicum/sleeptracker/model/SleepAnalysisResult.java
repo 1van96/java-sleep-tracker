@@ -1,9 +1,22 @@
 package ru.yandex.practicum.sleeptracker.model;
 
-public class SleepAnalysisResult {
+public class SleepAnalysisResult<T> {
 
     private final String message;
-    private final Object result;
+    private final T result;
+
+    public SleepAnalysisResult(String message, T result) {
+        this.message = message;
+        this.result = result;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public T getResult() {
+        return result;
+    }
 
     @Override
     public String toString() {
@@ -11,10 +24,5 @@ public class SleepAnalysisResult {
                 "message='" + message + '\'' +
                 ", result='" + result + '\'' +
                 '}';
-    }
-
-    public SleepAnalysisResult(String message, Object result) {
-        this.message = message;
-        this.result = result;
     }
 }

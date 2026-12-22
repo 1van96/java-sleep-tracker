@@ -5,11 +5,11 @@ import ru.yandex.practicum.sleeptracker.model.SleepingSession;
 
 import java.util.List;
 
-public class SleepSessionsCount implements SleepAnalysisFunction {
+public class SleepSessionsCount implements SleepAnalysisFunction<Integer> {
 
     @Override
-    public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
-        return new SleepAnalysisResult("Количество сессий сна", sleepingSessions.size());
+    public SleepAnalysisResult<Integer> analyze(List<SleepingSession> sleepingSessions) {
+        return new SleepAnalysisResult<>("Количество сессий сна", sleepingSessions.size());
     }
 
 }

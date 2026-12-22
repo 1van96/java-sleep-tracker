@@ -10,7 +10,7 @@ import java.util.List;
 
 public class SleepTrackerApp {
 
-    static List<SleepAnalysisFunction> functions = List.of(
+    static List<SleepAnalysisFunction<?>> functions = List.of(
             new SleepSessionsCount(),
             new MinSleepSession(),
             new MaxSleepSession(),
@@ -19,11 +19,32 @@ public class SleepTrackerApp {
             new SleeplessNightCount(),
             new DeterminingSleeperType());
 
-    public static void main(String[] args) throws IOException {
-        String logPath = args[0];
-        Path path = Path.of(logPath);
-        List<String> records = Files.readAllLines(path);
-        List<SleepingSession> sleepingSessionList = records.stream().map(SleepingSession::new).toList();
-        functions.stream().map(f -> f.analyze(sleepingSessionList)).forEach(System.out::println);
+    public static void main(String[] args) {
+        if (args.length != 1 || args[0].isBlank()) {
+            System.err.println("Укажите путь к файлу с логом сна одним аргументом.");
+            return;
+        }
+
+        List<String> records;
+        try {
+            records = Files.readAllLines(Path.of(args[0]));
+        } catch (IOException e) {
+            System.err.println("Не удалось прочитать файл: " + args[0]);
+            return;
+        }
+
+        List<SleepingSession> sleepingSessionList = records.stream()
+                .filter(line -> !line.isBlank())
+                .map(SleepingSession::new)
+                .toList();
+
+        if (sleepingSessionList.isEmpty()) {
+            System.err.println("В файле нет записей о сне.");
+            return;
+        }
+
+        functions.stream()
+                .map(f -> f.analyze(sleepingSessionList))
+                .forEach(result -> System.out.println(result.getMessage() + ": " + result.getResult()));
     }
 }
