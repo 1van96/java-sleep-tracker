@@ -5,7 +5,7 @@ import ru.yandex.practicum.sleeptracker.model.SleeperType;
 import ru.yandex.practicum.sleeptracker.model.SleepingSession;
 import ru.yandex.practicum.sleeptracker.utils.SleepUtils;
 
-import java.util.Comparator;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,17 +17,26 @@ public class DeterminingSleeperType implements SleepAnalysisFunction {
         List<SleepingSession> nightWithSleep = SleepUtils.getNightsWithSleep(sleepingSessions);
         Map<SleeperType, Integer> sleeperTypeCount = new HashMap<>();
         nightWithSleep.forEach(n -> {
-            if (n.getStart().getHour() < 22 && n.getEnd().getHour() < 7){
+            LocalDate morning = n.getEnd().toLocalDate();
+            LocalDate evening = morning.minusDays(1);
+            if (n.getStart().isBefore(evening.atTime(22, 0))
+                    && n.getEnd().isBefore(morning.atTime(7, 0))) {
                 increaseCount(sleeperTypeCount, SleeperType.LARK);
-            } else if (n.getEnd().getHour() < 9){
-                increaseCount(sleeperTypeCount, SleeperType.PIGEON);
-            } else {
+            } else if (n.getStart().isAfter(evening.atTime(23, 0))
+                    && n.getEnd().isAfter(morning.atTime(9, 0))) {
                 increaseCount(sleeperTypeCount, SleeperType.OWL);
+            } else {
+                increaseCount(sleeperTypeCount, SleeperType.PIGEON);
             }
         });
-        return new SleepAnalysisResult("Хронотип пользователя",
-                sleeperTypeCount.entrySet().stream().max(Comparator.comparingInt(Map.Entry::getValue))
-                        .orElse(Map.entry(SleeperType.PIGEON, 1)).getKey().getName());
+
+        int maxCount = sleeperTypeCount.values().stream().mapToInt(Integer::intValue).max().orElse(0);
+        List<SleeperType> leaders = sleeperTypeCount.entrySet().stream()
+                .filter(entry -> entry.getValue() == maxCount)
+                .map(Map.Entry::getKey)
+                .toList();
+        SleeperType type = leaders.size() == 1 ? leaders.getFirst() : SleeperType.PIGEON;
+        return new SleepAnalysisResult("Хронотип пользователя", type.getName());
     }
 
     private void increaseCount(Map<SleeperType, Integer> sleeperTypeCount, SleeperType sleeperType){

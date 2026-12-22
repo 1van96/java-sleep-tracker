@@ -13,12 +13,7 @@ public class SleepAnalysisResult {
                 '}';
     }
 
-    public SleepAnalysisResult(String message, long result){
-        this.message = message;
-        this.result = result;
-    }
-
-    public SleepAnalysisResult(String message, String result){
+    public SleepAnalysisResult(String message, Object result) {
         this.message = message;
         this.result = result;
     }

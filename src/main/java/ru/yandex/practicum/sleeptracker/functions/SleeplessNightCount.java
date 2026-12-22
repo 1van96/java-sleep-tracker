@@ -7,18 +7,18 @@ import ru.yandex.practicum.sleeptracker.utils.SleepUtils;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.Period;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 public class SleeplessNightCount implements SleepAnalysisFunction {
 
     @Override
     public SleepAnalysisResult analyze(List<SleepingSession> sleepingSessions) {
-        LocalDate startSessions = sleepingSessions.stream()
+        LocalDateTime firstSessionStart = sleepingSessions.stream()
                 .map(SleepingSession::getStart)
                 .min(LocalDateTime::compareTo)
-                .orElseThrow(() -> new AnalysisException("Ошибка при попытке вычисления даты начала отсчёта"))
-                .toLocalDate();
+                .orElseThrow(() -> new AnalysisException("Ошибка при попытке вычисления даты начала отсчёта"));
 
         LocalDate endSessions = sleepingSessions.stream()
                 .map(SleepingSession::getEnd)
@@ -26,11 +26,16 @@ public class SleeplessNightCount implements SleepAnalysisFunction {
                 .orElseThrow(() -> new AnalysisException("Ошибка при попытке вычисления даты окончания отсчёта"))
                 .toLocalDate();
 
-        int nightCount = Period.between(startSessions, endSessions).getDays();
-        int nightsWithSleep = SleepUtils.getNightsWithSleep(sleepingSessions).size();
+        long nightCount = ChronoUnit.DAYS.between(firstSessionStart.toLocalDate(), endSessions);
+        if (firstSessionStart.toLocalTime().isBefore(LocalTime.NOON)) {
+            nightCount++;
+        }
+
+        long nightsWithSleep = sleepingSessions.stream()
+                .flatMap(SleepUtils::getNightDates)
+                .distinct()
+                .count();
         return new SleepAnalysisResult("Количество бессонных ночей",
                 nightCount - nightsWithSleep);
     }
-
-
 }

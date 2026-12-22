@@ -14,9 +14,7 @@ public class AverageSleepSession implements SleepAnalysisFunction {
         return new SleepAnalysisResult("Средняя продолжительность сессии (в минутах)",
                 sleepingSessions.stream()
                         .map(ss -> Duration.between(ss.getStart(), ss.getEnd()))
-                        .collect(Collectors.averagingLong(Duration::toMinutes))
-                        .longValue());
-
+                        .collect(Collectors.averagingLong(Duration::toMinutes)));
     }
 
 }
