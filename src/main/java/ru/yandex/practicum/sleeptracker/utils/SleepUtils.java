@@ -4,14 +4,17 @@ import ru.yandex.practicum.sleeptracker.model.SleepingSession;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class SleepUtils {
 
-    public static List<SleepingSession> getNightsWithSleep(List<SleepingSession> sleepingSessions) {
+    public static Map<LocalDate, List<SleepingSession>> groupSessionsByNight(List<SleepingSession> sleepingSessions) {
         return sleepingSessions.stream()
-                .filter(session -> getNightDates(session).findFirst().isPresent())
-                .toList();
+                .flatMap(session -> getNightDates(session).map(date -> Map.entry(date, session)))
+                .collect(Collectors.groupingBy(Map.Entry::getKey,
+                        Collectors.mapping(Map.Entry::getValue, Collectors.toList())));
     }
 
     // Дата ночи — дата её полуночи. Учитываем пересечения с [00:00, 06:00).

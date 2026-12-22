@@ -14,8 +14,10 @@ public class SleeperTypeAnalyzer implements SleepAnalysisFunction<String> {
 
     @Override
     public SleepAnalysisResult<String> analyze(List<SleepingSession> sleepingSessions) {
-        Map<SleeperType, Long> sleeperTypeCount = SleepUtils.getNightsWithSleep(sleepingSessions).stream()
-                .collect(Collectors.groupingBy(this::classifySession, Collectors.counting()));
+        Map<LocalDate, List<SleepingSession>> nights = SleepUtils.groupSessionsByNight(sleepingSessions);
+        Map<SleeperType, Long> sleeperTypeCount = nights.entrySet().stream()
+                .collect(Collectors.groupingBy(night -> classifyNight(night.getKey(), night.getValue()),
+                        Collectors.counting()));
 
         long maxCount = sleeperTypeCount.values().stream().mapToLong(Long::longValue).max().orElse(0);
         List<SleeperType> leaders = sleeperTypeCount.entrySet().stream()
@@ -26,16 +28,16 @@ public class SleeperTypeAnalyzer implements SleepAnalysisFunction<String> {
         return new SleepAnalysisResult<>("Хронотип пользователя", type.getName());
     }
 
-    private SleeperType classifySession(SleepingSession session) {
-        LocalDate morning = session.getEnd().toLocalDate();
+    private SleeperType classifyNight(LocalDate morning, List<SleepingSession> sessions) {
         LocalDate evening = morning.minusDays(1);
+        // Записи в логе упорядочены по времени.
+        var start = sessions.getFirst().getStart();
+        var end = sessions.getLast().getEnd();
 
-        if (session.getStart().isBefore(evening.atTime(22, 0))
-                && session.getEnd().isBefore(morning.atTime(7, 0))) {
+        if (start.isBefore(evening.atTime(22, 0)) && end.isBefore(morning.atTime(7, 0))) {
             return SleeperType.LARK;
         }
-        if (session.getStart().isAfter(evening.atTime(23, 0))
-                && session.getEnd().isAfter(morning.atTime(9, 0))) {
+        if (start.isAfter(evening.atTime(23, 0)) && end.isAfter(morning.atTime(9, 0))) {
             return SleeperType.OWL;
         }
         return SleeperType.PIGEON;
